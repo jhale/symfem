@@ -119,6 +119,9 @@ def _create_custom_element_args(
             else:
                 raise NotImplementedError(f"Unsupported polynomial type: {type(p)}")
 
+    # Basix requires orthonormal rows spanning the same polynomial space.
+    wcoeffs = np.linalg.qr(wcoeffs.T)[0].T.copy()
+
     ref = element.reference
     dof_pts = [
         [np.empty((0, ref.gdim), dtype=dtype) for _ in ref.sub_entities(dim)] for dim in range(4)
